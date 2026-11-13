@@ -1,0 +1,287 @@
+// Kenny's Portfolio — unified schema for the portfolio and its two applications (Ledgerly, CareFlow).
+// One identity layer (User / Session) is shared; each application owns its own
+// tables (prefixed by app name) and its own membership / role model.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Identity ─────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions Session[]
+
+  ledgerProfile      LedgerProfile?
+  ledgerAccounts     LedgerAccount[]
+  ledgerCategories   LedgerCategory[]
+  ledgerTransactions LedgerTransaction[]
+  ledgerBudgets      LedgerBudget[]
+
+  careMember CareMember?
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  expiresAt  DateTime
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  userAgent  String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Fixed-window rate limiter stored in Postgres so it works on serverless hosts.
+model RateLimit {
+  key         String   @id
+  windowStart DateTime
+  count       Int
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+// ───────────────────────────── Ledgerly ─────────────────────────────
+
+enum LedgerAccountType {
+  CHECKING
+  SAVINGS
+  CREDIT
+  CASH
+  INVESTMENT
+}
+
+enum LedgerFlow {
+  INCOME
+  EXPENSE
+}
+
+model LedgerProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  currency  String   @default("USD")
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LedgerAccount {
+  id             String            @id @default(cuid())
+  userId         String
+  name           String
+  type           LedgerAccountType
+  openingBalance Decimal           @db.Decimal(14, 2)
+  archived       Boolean           @default(false)
+  createdAt      DateTime          @default(now())
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions LedgerTransaction[]
+
+  @@unique([userId, name])
+}
+
+model LedgerCategory {
+  id     String     @id @default(cuid())
+  userId String
+  name   String
+  flow   LedgerFlow
+  color  String
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions LedgerTransaction[]
+  budgets      LedgerBudget[]
+
+  @@unique([userId, name, flow])
+}
+
+model LedgerTransaction {
+  id          String     @id @default(cuid())
+  userId      String
+  accountId   String
+  categoryId  String?
+  flow        LedgerFlow
+  /// Always positive; direction is carried by `flow`.
+  amount      Decimal    @db.Decimal(14, 2)
+  occurredOn  DateTime   @db.Date
+  description String
+  merchant    String?
+  importBatch String?
+  createdAt   DateTime   @default(now())
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account  LedgerAccount   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  category LedgerCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([userId, occurredOn])
+  @@index([accountId])
+  @@index([categoryId])
+}
+
+model LedgerBudget {
+  id         String   @id @default(cuid())
+  userId     String
+  categoryId String
+  /// First day of the budget month (UTC).
+  month      DateTime @db.Date
+  amount     Decimal  @db.Decimal(14, 2)
+
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category LedgerCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, categoryId, month])
+}
+
+// ───────────────────────────── CareFlow ─────────────────────────────
+
+enum CareRole {
+  PATIENT
+  PROVIDER
+  ADMIN
+}
+
+enum AppointmentStatus {
+  BOOKED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+model CareMember {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  role      CareRole
+  createdAt DateTime @default(now())
+
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider      CareProvider?
+  patient       CarePatient?
+  notifications CareNotification[]
+  auditLogs     CareAuditLog[]
+}
+
+model CareProvider {
+  id          String @id @default(cuid())
+  memberId    String @unique
+  displayName String
+  specialty   String
+  bio         String
+  slotMinutes Int    @default(30)
+
+  member       CareMember         @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  availability CareAvailability[]
+  timeOff      CareTimeOff[]
+  appointments CareAppointment[]
+}
+
+model CarePatient {
+  id          String  @id @default(cuid())
+  memberId    String  @unique
+  displayName String
+  phone       String?
+
+  member       CareMember        @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  appointments CareAppointment[]
+}
+
+/// Recurring weekly window, minutes from midnight UTC.
+model CareAvailability {
+  id          String @id @default(cuid())
+  providerId  String
+  weekday     Int // 0 = Sunday
+  startMinute Int
+  endMinute   Int
+
+  provider CareProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([providerId, weekday])
+}
+
+model CareTimeOff {
+  id         String   @id @default(cuid())
+  providerId String
+  startsAt   DateTime
+  endsAt     DateTime
+  reason     String?
+
+  provider CareProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([providerId, startsAt])
+}
+
+/// Double-booking is prevented twice: in a SERIALIZABLE transaction that checks
+/// overlaps, and by partial unique indexes (see migration) on
+/// (providerId, startsAt) and (patientId, startsAt) WHERE status = 'BOOKED'.
+model CareAppointment {
+  id                String            @id @default(cuid())
+  patientId         String
+  providerId        String
+  startsAt          DateTime
+  endsAt            DateTime
+  status            AppointmentStatus @default(BOOKED)
+  reason            String
+  cancelReason      String?
+  cancelledAt       DateTime?
+  cancelledByRole   CareRole?
+  rescheduledFromId String?           @unique
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  patient         CarePatient      @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  provider        CareProvider     @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  rescheduledFrom CareAppointment? @relation("Reschedule", fields: [rescheduledFromId], references: [id])
+  rescheduledTo   CareAppointment? @relation("Reschedule")
+
+  @@index([providerId, startsAt])
+  @@index([patientId, startsAt])
+}
+
+model CareNotification {
+  id            String    @id @default(cuid())
+  memberId      String
+  title         String
+  body          String
+  appointmentId String?
+  readAt        DateTime?
+  createdAt     DateTime  @default(now())
+
+  member CareMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId, readAt])
+}
+
+model CareAuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  entityId  String
+  detail    String?
+  createdAt DateTime @default(now())
+
+  actor CareMember @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+}
