@@ -10,7 +10,7 @@ Do not wait until the end of the project to write lessons.
 
 LESSON CATEGORIES
 
-1. Frontend Engineering
+1. Frontend Development
    Document lessons about:
    • React component architecture.
    • Next.js App Router.
@@ -150,7 +150,7 @@ Every lesson below happened during this build and is reproducible from the code 
 ---
 
 ## Lesson 1: Calling a client-module function from a Server Component
-**Project:** All five apps · **Category:** Frontend Engineering (Next.js App Router)
+**Project:** All five apps · **Category:** Frontend Development (Next.js App Router)
 
 1. **The challenge.** In the first full E2E run, nine app pages (e.g. the CivicPulse home, the Ascend dashboard) rendered the error boundary. Locators couldn't find headings that were plainly in the code.
 2. **Why it happened.** `buttonClass()` — a plain helper returning class names — was exported from `components/ui/form.tsx`, which starts with `"use client"`. Every export of a client module becomes a *client reference* when imported by a Server Component. You may *render* a client component from the server, but you cannot *call* a client function there. React threw: *"Attempted to call buttonClass() from the server but buttonClass is on the client."*

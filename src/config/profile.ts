@@ -47,7 +47,7 @@ export const profile: Profile = {
   name: "Kehinde",
   fullName: "Kehinde Ojeba",
   initials: "KO",
-  role: "Frontend Software Engineer",
+  role: "Frontend Developer",
   location: "Lagos, Nigeria",
   timeZone: "Africa/Lagos",
   availability: "Open to remote roles",
@@ -66,8 +66,8 @@ export const profile: Profile = {
   contact: {
     email: "kehindeojeba.r@gmail.com",
     linkedin: "https://www.linkedin.com/in/kehinde-ojeba",
-    /** Not on the CV — add the full URL to show it. */
-    github: null,
+    /** Public GitHub profile for repositories and selected work. */
+    github: "https://github.com/ebenezerojeba",
     x: null,
   },
   experience: [

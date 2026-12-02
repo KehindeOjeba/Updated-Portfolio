@@ -1,101 +1,104 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Project } from "@/config/projects";
 import { ProjectGlyph } from "./project-glyph";
 
-gsap.registerPlugin(ScrollTrigger);
-
-/**
- * Selected work. On large screens with motion enabled the section pins and the
- * reel scrolls horizontally; otherwise it is a normal vertical list, so the
- * content is always reachable by keyboard, touch and assistive technology.
- */
 export function WorkReel({ projects }: { projects: Project[] }) {
-  const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
+  const cards = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      const el = track.current!;
-      const distance = () => el.scrollWidth - window.innerWidth;
-      const tween = gsap.to(el, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: { trigger: section.current, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 },
-      });
-      const progress = section.current!.querySelector<HTMLElement>("[data-reel-progress]");
-      if (progress) gsap.fromTo(progress, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: section.current, start: "top top", end: () => `+=${distance()}`, scrub: true } });
-      return () => tween.kill();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !cards.current) return;
+
+    const items = cards.current.querySelectorAll<HTMLElement>("[data-project-card]");
+    const tween = gsap.fromTo(items, { y: 32, opacity: 0 }, {
+      y: 0,
+      opacity: 1,
+      duration: 0.8,
+      stagger: 0.12,
+      ease: "power3.out",
+      scrollTrigger: { trigger: cards.current, start: "top 82%", once: true },
     });
-    return () => mm.revert();
+
+    return () => {
+      tween.kill();
+    };
   }, []);
 
-  // The wrapper div is required: ScrollTrigger's `pin` re-parents the section into a
-  // generated .pin-spacer. React only ever removes this wrapper, which never moves, so
-  // client-side navigation away from the page can't hit "removeChild … not a child".
   return (
-    <div>
-    <section id="work" ref={section} aria-labelledby="work-title" className="relative overflow-hidden border-t border-line lg:h-[100svh]">
-      <div className="mx-auto flex max-w-[1600px] items-end justify-between gap-6 px-5 pt-20 md:px-10 lg:absolute lg:inset-x-0 lg:top-0 lg:pt-24">
-        <div>
-          <p className="label-mono mb-4">01 — Selected work</p>
-          <h2 id="work-title" className="display text-[clamp(3rem,7vw,6.5rem)]">
-            Two products, <em className="text-ember">built to work.</em>
-          </h2>
+    <section id="work" aria-labelledby="work-title" className="border-t border-line px-5 py-24 md:px-10 lg:py-32">
+      <div className="mx-auto max-w-[1600px]">
+        <div className="mb-12 flex items-end justify-between gap-6 md:mb-16">
+          <div>
+            <p className="label-mono mb-4">01 — Selected work</p>
+            <h2 id="work-title" className="display max-w-4xl text-[clamp(3rem,7vw,6.5rem)]">
+              Products and platforms, <em className="text-ember">made live.</em>
+            </h2>
+          </div>
+          <span className="label-mono hidden md:block">{String(projects.length).padStart(2, "0")} projects</span>
         </div>
-        <div className="hidden w-56 lg:block" aria-hidden>
-          <div className="h-px w-full bg-line" />
-          <div data-reel-progress className="-mt-px h-px w-full origin-left bg-ember" />
-        </div>
-      </div>
 
-      <div
-        ref={track}
-        className="flex flex-col gap-6 px-5 py-12 md:px-10 lg:absolute lg:bottom-[6vh] lg:flex-row lg:gap-8 lg:py-0 lg:pl-10 lg:pr-[20vw]"
-      >
-        {projects.map((p) => (
-          <article
-            key={p.slug}
-            className="group relative flex shrink-0 flex-col overflow-hidden rounded-[3px] border border-line bg-ink-2 transition-colors hover:border-line-strong lg:h-[62vh] lg:w-[min(46vw,720px)] lg:flex-row"
-            style={{ ["--accent" as string]: p.accent }}
-          >
-            <div className="relative aspect-[4/3] border-b border-line bg-ink lg:aspect-auto lg:w-[52%] lg:border-b-0 lg:border-r">
-              <div className="absolute inset-0 opacity-90 transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]">
-                <ProjectGlyph slug={p.slug} accent={p.accent} />
+        <div ref={cards} className="grid gap-5 lg:grid-cols-2">
+          {projects.length === 0 ? (
+            <article
+              data-project-card
+              className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden rounded-[3px] border border-dashed border-line-strong bg-ink-2 px-8 text-center"
+            >
+              <span className="label-mono mb-6 text-ember">Work in progress</span>
+              <div className="relative grid size-28 place-items-center rounded-full border border-line-strong">
+                <span className="display text-6xl text-paper-2">+</span>
+                <span className="absolute inset-3 rounded-full border border-dashed border-line" aria-hidden />
               </div>
-              <span className="label-mono absolute left-4 top-4">{p.index} / {String(projects.length).padStart(2, "0")}</span>
-            </div>
-            <div className="flex flex-1 flex-col p-6 lg:p-8">
-              <p className="label-mono" style={{ color: p.accent }}>
-                {p.category}
+              <h3 className="display mt-8 text-5xl md:text-6xl">Next project</h3>
+              <p className="mt-4 max-w-sm text-paper-2">
+                A new live project and GitHub repository will appear here when it is ready.
               </p>
-              <h3 className="display mt-3 text-5xl lg:text-6xl">{p.name}</h3>
-              <p className="mt-4 text-paper-2">{p.tagline}</p>
-              <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Capabilities">
-                {p.capabilities.slice(0, 4).map((c) => (
-                  <li key={c} className="rounded-full border border-line px-2.5 py-1 text-xs text-mute">
-                    {c}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                <Link href={`/projects/${p.slug}`} className="inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-sm font-medium text-ink">
-                  View project <span aria-hidden>→</span>
-                </Link>
-                <Link href={p.appPath} className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm transition-colors hover:border-[var(--accent)]">
-                  Open app
-                </Link>
+              <span className="label-mono mt-8">Live project · GitHub</span>
+            </article>
+          ) : null}
+          {projects.map((project) => (
+            <article
+              key={project.slug}
+              data-project-card
+              className="group flex min-h-[520px] flex-col overflow-hidden rounded-[3px] border border-line bg-ink-2 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-line-strong"
+              style={{ ["--accent" as string]: project.accent }}
+            >
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-ink">
+                <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.025]">
+                  <ProjectGlyph slug={project.slug} accent={project.accent} />
+                </div>
+                <span className="label-mono absolute left-5 top-5">{project.index} / {String(projects.length).padStart(2, "0")}</span>
               </div>
-            </div>
-          </article>
-        ))}
+
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <p className="label-mono" style={{ color: project.accent }}>{project.category}</p>
+                <h3 className="display mt-3 text-5xl md:text-6xl">{project.name}</h3>
+                <p className="mt-4 max-w-xl text-paper-2">{project.tagline}</p>
+                <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Capabilities">
+                  {project.capabilities.slice(0, 4).map((capability) => (
+                    <li key={capability} className="rounded-full border border-line px-2.5 py-1 text-xs text-mute">{capability}</li>
+                  ))}
+                </ul>
+
+                <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                  {project.liveUrl ? (
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5">
+                      Live project <span aria-hidden>↗</span>
+                    </a>
+                  ) : null}
+                  {project.githubUrl ? (
+                    <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm transition-colors hover:border-[var(--accent)]">
+                      GitHub <span aria-hidden>↗</span>
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
-    </div>
   );
 }

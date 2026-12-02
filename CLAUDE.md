@@ -1,7 +1,7 @@
 CLAUDE.md — Project Instructions
 Project Overview
 This repository contains my professional software engineering portfolio and five fully functional software applications.
-The objective is to create an exceptional, cinematic, modern portfolio that demonstrates my abilities in frontend engineering, backend development, UI/UX, database architecture, AI integration, system design and problem-solving.
+The objective is to create an exceptional, cinematic, modern portfolio that demonstrates my abilities in frontend development, backend development, UI/UX, database architecture, AI integration, system design and problem-solving.
 The portfolio is intended for:
 • International technology recruiters.
 • Engineering managers.

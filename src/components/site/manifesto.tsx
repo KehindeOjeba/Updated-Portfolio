@@ -1,16 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { profile } from "@/config/profile";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const BEFORE = "I build";
 const AFTER =
-  "the software people lean on at work — the teller screen at the counter, the queue that decides who is next, the booking that has to exist when the customer walks in. Calm under load, quick to answer, never surprising.";
+  "interfaces for real work, bank screens used by tellers, queues that help people know when it’s their turn, and bookings that need to be ready when customers arrive. ";
 
 /** Facts taken from the CV; nothing here is an estimate. */
 const FACTS = [
@@ -67,13 +65,13 @@ export function Manifesto() {
         </p>
         <p data-statement className="display max-w-[22ch] text-[clamp(2.4rem,6.2vw,6.4rem)] leading-[1.02] md:max-w-none">
           <Words text={BEFORE} />
-          <span
+          {/* <span
             data-pill
             aria-hidden
             className="relative mx-[0.12em] inline-block h-[0.82em] w-[1.9em] overflow-hidden rounded-full bg-[#6f675c] align-[-0.08em]"
           >
             <Image src={profile.secondaryPhoto ?? "/images/kehinde-laugh.png"} alt="" fill sizes="240px" className="object-cover object-[50%_12%]" />
-          </span>{" "}
+          </span>{" "} */}
           <Words text={AFTER} />
         </p>
 

@@ -25,7 +25,7 @@ function LocalClock({ timeZone }: { timeZone: string }) {
   );
 }
 
-const RING_TEXT = `${profile.role} ✦ ${profile.location} ✦ Building since 2020 ✦ `.toUpperCase();
+// const RING_TEXT = `${profile.role} ✦ ${profile.location} ✦ Building since 2020 ✦ `.toUpperCase();
 
 /**
  * The name, set twice in exactly the same place: once filled *behind* the
@@ -131,7 +131,7 @@ export function Hero() {
 
         <div className="absolute bottom-0 left-1/2 z-10 h-[70svh] -translate-x-1/2 md:h-[90svh]" style={{ aspectRatio: "843 / 1488" }}>
           {/* Halo ring, centred horizontally on the page at head height */}
-          <div className="absolute left-1/2 top-[17%] z-0 aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2">
+          {/* <div className="absolute left-1/2 top-[17%] z-0 aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2">
             <div data-ring className="size-full">
               <svg viewBox="0 0 400 400" className="size-full animate-[spin_60s_linear_infinite]" aria-hidden>
                 <defs>
@@ -146,7 +146,7 @@ export function Hero() {
                 </text>
               </svg>
             </div>
-          </div>
+          </div> */}
           <div data-portrait className="relative z-10 size-full">
             <Image
               src={profile.photo ?? "/images/kehinde-portrait.png"}
@@ -214,9 +214,16 @@ export function Hero() {
                 →
               </span>
             </Link>
-            <Link href="/apps" className="inline-flex items-center gap-3 rounded-full border border-line-strong bg-ink/40 px-6 py-3 text-sm backdrop-blur transition-colors hover:border-paper">
-              Try the live apps
-            </Link>
+            {profile.cvPath ? (
+              <a
+                href={profile.cvPath}
+                download
+                className="inline-flex items-center gap-3 rounded-full border border-line-strong bg-ink/40 px-6 py-3 text-sm backdrop-blur transition-colors hover:border-paper"
+              >
+                Download CV
+                <span aria-hidden>↓</span>
+              </a>
+            ) : null}
           </div>
         </div>
       </div>
