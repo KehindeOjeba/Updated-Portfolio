@@ -123,6 +123,7 @@ Server Actions accept bodies up to 10 MB (`next.config.ts`) for photo and audio 
 | Engineering notes | `content/notes/*.md` (front matter: title, summary, date, tags) |
 | Theme tokens | `src/app/globals.css` (`@theme`) |
 | Demo personas | `src/lib/auth/demo.ts`, data in `prisma/seed.ts` |
+| KensMadeIt screenshots | `public/images/kensmadeit-{home,mobile,cart}.png` |
 
 ## 11. Maintenance
 

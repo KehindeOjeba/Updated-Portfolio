@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import type { Project } from "@/config/projects";
@@ -40,11 +41,11 @@ export function WorkReel({ projects }: { projects: Project[] }) {
           <span className="label-mono hidden md:block">{String(projects.length).padStart(2, "0")} projects</span>
         </div>
 
-        <div ref={cards} className="grid gap-5 lg:grid-cols-2">
+        <div ref={cards} className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {projects.length === 0 ? (
             <article
               data-project-card
-              className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden rounded-[3px] border border-dashed border-line-strong bg-ink-2 px-8 text-center"
+              className="relative flex min-h-[420px] flex-col items-center justify-center overflow-hidden rounded-[3px] border border-dashed border-line-strong bg-ink-2 px-8 text-center"
             >
               <span className="label-mono mb-6 text-ember">Work in progress</span>
               <div className="relative grid size-28 place-items-center rounded-full border border-line-strong">
@@ -62,7 +63,7 @@ export function WorkReel({ projects }: { projects: Project[] }) {
             <article
               key={project.slug}
               data-project-card
-              className="group flex min-h-[520px] flex-col overflow-hidden rounded-[3px] border border-line bg-ink-2 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-line-strong"
+              className="group flex min-h-[420px] flex-col overflow-hidden rounded-[3px] border border-line bg-ink-2 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-line-strong"
               style={{ ["--accent" as string]: project.accent }}
             >
               <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-ink">
@@ -74,7 +75,7 @@ export function WorkReel({ projects }: { projects: Project[] }) {
 
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <p className="label-mono" style={{ color: project.accent }}>{project.category}</p>
-                <h3 className="display mt-3 text-5xl md:text-6xl">{project.name}</h3>
+                <h3 className="display mt-3 text-4xl md:text-5xl">{project.name}</h3>
                 <p className="mt-4 max-w-xl text-paper-2">{project.tagline}</p>
                 <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Capabilities">
                   {project.capabilities.slice(0, 4).map((capability) => (
@@ -83,6 +84,11 @@ export function WorkReel({ projects }: { projects: Project[] }) {
                 </ul>
 
                 <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                  {project.slug === "tellerworld" || project.slug === "getconfident" ? (
+                    <Link href={`/projects/${project.slug}/case-study`} className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5">
+                      View case study <span aria-hidden>→</span>
+                    </Link>
+                  ) : null}
                   {project.liveUrl ? (
                     <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5">
                       Live project <span aria-hidden>↗</span>
