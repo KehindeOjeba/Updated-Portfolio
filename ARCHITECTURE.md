@@ -192,3 +192,7 @@ Context: owner decision to feature two applications. Decision: delete Ascend AI,
 ## 11. Planned (not implemented)
 
 Email/SMS delivery via outbox + Inngest; server-side speech-to-text; object storage; OAuth sign-in; admin role management UI for CareFlow; Ledgerly transfers and multi-currency.
+
+## KensMadeIt project entry
+
+The portfolio project registry also includes externally hosted public work. KensMadeIt is a live Next.js storefront represented as project metadata, screenshots and a Markdown case study; its ecommerce and payment implementation remains hosted independently at `https://kensmadeit.com`.

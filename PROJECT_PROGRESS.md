@@ -33,6 +33,8 @@ Strict rule: a task is ✅ only after implementation **and** verification (tests
 | Contact form (validation, honeypot, rate limit, stored in DB) | ✅ | E2E |
 | Accessibility features (skip link, landmarks, labels, focus styles, reveals keep a11y tree) | ✅ | role-based E2E; see LESSON 5 |
 | Project pages + case-study pages + engineering notes | ✅ | E2E + build (SSG) |
+| KensMadeIt live ecommerce project + Paystack integration case study | ✅ | live site inspected, desktop/mobile/cart screenshots captured, 2026-12-25 |
+| GetConfident live AI speaking-coach project + responsive case study | ✅ | live site inspected, desktop/mobile/full-page screenshots captured, 2026-12-25 |
 
 ## Phases 3–7 — The applications
 

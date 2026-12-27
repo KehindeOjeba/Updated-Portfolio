@@ -272,3 +272,15 @@ Repeated E2E runs began failing at sign-in: the Postgres-backed limiter (8 attem
 3. **What went wrong first.** With the word at head height the outline drew an "i" dot on the forehead. Moving the word to shoulder height (face clear above, like a masthead) fixed it — and the outline is far more legible over a black turtleneck.
 4. **Engineering details.** Both name layers share CSS variables (`--word-size`, `--word-top`) and receive identical GSAP transforms, so they can never drift apart. Positioning transforms (`-translate-x-1/2`) live on wrapper elements; GSAP animates inner elements, so the two never fight over `transform`. A rotating SVG can overflow its container because its bounding box grows while it spins — `overflow-x: clip` on the section contains it.
 5. **Interview explanation.** "Depth comes from layering, not 3D: one asset, two copies of the type, and a strict rule that the layers share every positioning value."
+
+---
+
+## Lesson 13: Separate verified project facts from unverified assumptions
+**Project:** KensMadeIt portfolio integration · **Category:** Portfolio / Research
+
+1. **Challenge.** The portfolio needed to present an external ecommerce project without inventing implementation details.
+2. **Why.** A live storefront may reveal the brand experience and visible workflows, but framework and payment details should only be stated when supported by the site or owner context.
+3. **Investigation.** Inspected the live homepage, cart state and responsive layout with Playwright; captured desktop, mobile and empty-cart screenshots.
+4. **Solution.** Added KensMadeIt to the project registry, linked it to the live site and authored a dedicated case study that describes the verified storefront experience and Paystack checkout integration.
+5. **Interview explanation.** “I treated the external project as a portfolio case study, but kept claims bounded to evidence visible on the live site and the implementation context supplied to me.”
+6. **Further improvement.** Add source-repository and deeper checkout screenshots if the owner later supplies repository access or test-payment credentials.

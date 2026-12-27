@@ -3,7 +3,7 @@ import Link from "next/link";
 import { projects } from "@/config/projects";
 import { ProjectGlyph } from "@/components/site/project-glyph";
 
-export const metadata: Metadata = { title: "Projects", description: "Two full-stack applications with case studies.", alternates: { canonical: "/projects" } };
+export const metadata: Metadata = { title: "Projects", description: "Selected enterprise work and engineering case studies.", alternates: { canonical: "/projects" } };
 
 export default function ProjectsIndex() {
   return (

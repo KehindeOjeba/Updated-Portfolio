@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getProject, projects } from "@/config/projects";
 import { ProjectGlyph } from "@/components/site/project-glyph";
 import { DEMO_PERSONAS, type DemoPersona } from "@/lib/auth/demo";
@@ -17,8 +18,11 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  const project = getProject((await params).slug);
+  const { slug } = await params;
+  const project = getProject(slug);
   if (!project) notFound();
+  if (slug === "tellerworld") redirect("/projects/tellerworld/case-study");
+  if (slug === "kensmadeit") redirect("/projects/kensmadeit/case-study");
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(idx + 1) % projects.length]!;
 
@@ -56,7 +60,23 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <div data-image-reveal className="aspect-[16/7] overflow-hidden rounded-[3px] border border-line bg-ink-2">
-          <ProjectGlyph slug={project.slug} accent={project.accent} />
+          {project.screenshots?.length ? (
+            <div className="grid h-full grid-cols-3 gap-px bg-line">
+              {project.screenshots.map((src, index) => (
+                <div key={src} className="relative min-h-0 overflow-hidden bg-ink">
+                  <Image
+                    src={src}
+                    alt={`${project.name} screenshot ${index + 1}`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ProjectGlyph slug={project.slug} accent={project.accent} />
+          )}
         </div>
 
         <section aria-labelledby="overview" className="grid gap-12 border-b border-line py-24 lg:grid-cols-12">
@@ -97,7 +117,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </ul>
         </section>
 
-        <section aria-labelledby="try" className="grid gap-12 py-24 lg:grid-cols-12">
+        {/* <section aria-labelledby="try" className="grid gap-12 py-24 lg:grid-cols-12">
           <h2 id="try" className="label-mono lg:col-span-3">Try it</h2>
           <div className="lg:col-span-9">
             <p className="max-w-2xl text-paper-2">Sign in instantly as a seeded demonstration persona. All data is fictional and can be reset with <code className="font-mono text-sm">npm run db:seed</code>.</p>
@@ -107,7 +127,27 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
+
+        {slug === "kensmadeit" ? (
+          <section aria-labelledby="screenshots" className="grid gap-12 py-24 lg:grid-cols-12">
+            <h2 id="screenshots" className="label-mono lg:col-span-3">Screenshots</h2>
+            <div className="grid grid-cols-1 gap-4 lg:col-span-9 lg:grid-cols-2">
+              <div className="aspect-video overflow-hidden rounded-[3px] border border-line">
+                <Image src="/kensmadeit/kensmadeit-1.png" alt="Screenshot 1" width={1920} height={1080} className="object-cover" priority />
+              </div>
+              <div className="aspect-video overflow-hidden rounded-[3px] border border-line">
+                <Image src="/kensmadeit/kensmadeit-2.png" alt="Screenshot 2" width={1920} height={1080} className="object-cover" priority />
+              </div>
+              <div className="aspect-video overflow-hidden rounded-[3px] border border-line">
+                <Image src="/kensmadeit/kensmadeit-3.png" alt="Screenshot 3" width={1920} height={1080} className="object-cover" priority />
+              </div>
+              <div className="aspect-video overflow-hidden rounded-[3px] border border-line">
+                <Image src="/kensmadeit/kensmadeit-4.png" alt="Screenshot 4" width={1920} height={1080} className="object-cover" priority />
+              </div>
+            </div>
+          </section>
+        ) : null}
       </div>
 
       <Link href={`/projects/${next.slug}`} className="group block border-t border-line px-5 py-20 md:px-10" style={{ ["--accent" as string]: next.accent }}>

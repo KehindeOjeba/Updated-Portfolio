@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/config/projects";
 import { getCaseStudy } from "@/lib/content";
+import { TellerWorldCaseStudy } from "@/components/projects/tellerworld-case-study";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -11,6 +12,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]/case-study">): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
+  if (p.slug === "tellerworld") {
+    return {
+      title: "TellerWorld | Enterprise Banking Operations Platform — Kehinde Ojeba",
+      description: "Explore my frontend engineering contributions to TellerWorld, a multi-module enterprise banking operations platform developed and maintained across UBA, NOVA Bank, and Greenwich.",
+      alternates: { canonical: "/projects/tellerworld/case-study" },
+      openGraph: { title: "TellerWorld — Enterprise Banking Operations Platform", description: "A confidential frontend engineering case study across Teller, CSO and CSM." },
+    };
+  }
   return { title: `${p.name} — Case study`, description: `How ${p.name} was designed and engineered: ${p.tagline}`, alternates: { canonical: `/projects/${p.slug}/case-study` } };
 }
 
@@ -18,6 +27,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+
+  if (slug === "tellerworld") {
+    return <TellerWorldCaseStudy project={project} />;
+  }
+
   const study = await getCaseStudy(slug);
   if (!study) notFound();
 
@@ -29,7 +43,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
           <Link href={`/projects/${slug}`} className="hover:text-paper">{project.name}</Link> <span aria-hidden>/</span>
           <span aria-current="page">Case study</span>
         </nav>
-        <p className="label-mono" style={{ color: project.accent }}>Case study · {project.category}</p>
+        <p className="label-mono mb-4" style={{ color: project.accent }}>Case study · {project.category}</p>
         <h1 className="display mt-4 max-w-5xl text-[clamp(3rem,7vw,7rem)]">{project.name}</h1>
         <p className="mt-6 max-w-3xl text-xl text-paper-2">{project.tagline}</p>
 
