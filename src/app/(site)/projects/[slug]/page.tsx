@@ -4,8 +4,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getProject, projects } from "@/config/projects";
 import { ProjectGlyph } from "@/components/site/project-glyph";
-import { DEMO_PERSONAS, type DemoPersona } from "@/lib/auth/demo";
-import { DemoLoginButton } from "@/components/apps/demo-login-button";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
