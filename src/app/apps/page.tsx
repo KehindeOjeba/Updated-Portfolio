@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/config/projects";
 import { getCurrentUser } from "@/lib/auth/session";
-import { logoutAction } from "@/lib/auth/actions";
 import { DEMO_PERSONAS, type DemoPersona } from "@/lib/auth/demo";
 import { DemoLoginButton } from "@/components/apps/demo-login-button";
 import { ProjectGlyph } from "@/components/site/project-glyph";

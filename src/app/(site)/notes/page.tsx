@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { listNotes } from "@/lib/content";
 
 export const metadata: Metadata = {
 	title: "Engineering notes",
@@ -8,8 +6,7 @@ export const metadata: Metadata = {
 	alternates: { canonical: "/notes" },
 };
 
-export default async function NotesIndex() {
-	const notes = await listNotes();
+export default function NotesIndex() {
 	return (
 		<div className="mx-auto max-w-[1200px] px-5 pb-28 pt-36 md:px-10">
 			

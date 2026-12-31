@@ -86,7 +86,7 @@ export function ExperienceSection() {
 	);
 }
 
-export function NotesSection({ notes }: { notes: Note[] }) {
+export function NotesSection({ notes: _notes }: { notes: Note[] }) {
 	return (
 		<section id="notes" aria-labelledby="notes-title" className="border-t border-line px-5 py-28 md:px-10 md:py-40">
 			{/* <div className="mx-auto max-w-[1600px]"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><SectionLabel n="05">Engineering notes</SectionLabel><h2 id="notes-title" className="display text-[clamp(2.6rem,5vw,4.5rem)]" data-reveal>Decisions, <em className="text-ember">written down.</em></h2></div><Link href="/notes" className="link-underline self-start text-sm md:self-end" data-reveal>All notes →</Link></div>

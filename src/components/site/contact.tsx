@@ -1,12 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
 import { profile } from "@/config/profile";
-import { sendContactMessage } from "@/features/contact/actions";
-import { Field, FormMessage, Input, SubmitButton, Textarea, fieldError, fieldValue } from "@/components/ui/form";
 
 export function ContactSection() {
-  const [state, action] = useActionState(sendContactMessage, null);
   const links = [
     profile.contact.email ? { href: `mailto:${profile.contact.email}`, label: profile.contact.email } : null,
     profile.contact.linkedin ? { href: profile.contact.linkedin, label: "LinkedIn" } : null,
