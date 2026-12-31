@@ -173,7 +173,7 @@ export function Hero() {
       {/* Edge marks (desktop) */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-5 z-30 hidden items-center md:flex">
         <span data-meta className="label-mono [writing-mode:vertical-rl] rotate-180">
-          Portfolio — MMXXVI
+          Portfolio - MMXXVI
         </span>
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-5 z-30 hidden items-center md:flex">

@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  return { title: p.name, description: p.summary, alternates: { canonical: `/projects/${p.slug}` }, openGraph: { title: `${p.name} — ${p.category}`, description: p.tagline } };
+  return { title: p.name, description: p.summary, alternates: { canonical: `/projects/${p.slug}` }, openGraph: { title: `${p.name}  ${p.category}`, description: p.tagline } };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

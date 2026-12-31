@@ -8,6 +8,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   return [
     { url: `${siteUrl}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
+    { url: `${siteUrl}/work`, lastModified: now, priority: 0.8 },
+    { url: `${siteUrl}/about`, lastModified: now, priority: 0.7 },
+    { url: `${siteUrl}/expertise`, lastModified: now, priority: 0.7 },
+    { url: `${siteUrl}/contact`, lastModified: now, priority: 0.6 },
     { url: `${siteUrl}/projects`, lastModified: now, priority: 0.8 },
     { url: `${siteUrl}/notes`, lastModified: now, priority: 0.6 },
     { url: `${siteUrl}/apps`, lastModified: now, priority: 0.6 },

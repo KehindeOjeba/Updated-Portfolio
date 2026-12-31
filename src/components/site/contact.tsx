@@ -1,12 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
 import { profile } from "@/config/profile";
-import { sendContactMessage } from "@/features/contact/actions";
-import { Field, FormMessage, Input, SubmitButton, Textarea, fieldError, fieldValue } from "@/components/ui/form";
 
 export function ContactSection() {
-  const [state, action] = useActionState(sendContactMessage, null);
   const links = [
     profile.contact.email ? { href: `mailto:${profile.contact.email}`, label: profile.contact.email } : null,
     profile.contact.linkedin ? { href: profile.contact.linkedin, label: "LinkedIn" } : null,
@@ -23,7 +19,7 @@ export function ContactSection() {
       <div className="relative mx-auto grid max-w-[1600px] gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <p className="label-mono mb-6 flex items-center gap-3">
-            <span className="text-ember">06</span>
+            <span className="text-ember">04</span>
             <span className="h-px w-8 bg-line-strong" aria-hidden />
             Contact
           </p>
@@ -31,7 +27,7 @@ export function ContactSection() {
             Let&apos;s build something <em className="text-ember">precise.</em>
           </h2>
           <p className="mt-8 max-w-md text-lg text-paper-2" data-reveal>
-            Hiring, collaborating or just curious about a decision in one of the case studies? Send a note — every message is read.
+            Hiring, collaborating or just curious about a decision in one of the case studies? Here are my contact details.
           </p>
           {links.length > 0 ? (
             <ul className="mt-10 space-y-3" data-reveal>
@@ -46,7 +42,7 @@ export function ContactSection() {
           ) : null}
         </div>
 
-        <form action={action} className="space-y-5 rounded-[3px] border border-line bg-ink/70 p-6 backdrop-blur md:p-8 lg:col-span-5 lg:col-start-8" noValidate>
+        {/* <form action={action} className="space-y-5 rounded-[3px] border border-line bg-ink/70 p-6 backdrop-blur md:p-8 lg:col-span-5 lg:col-start-8" noValidate>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Name" name="name" error={fieldError(state, "name")}>
               <Input name="name" autoComplete="name" required error={fieldError(state, "name")}  defaultValue={fieldValue(state, "name")}/>
@@ -70,7 +66,7 @@ export function ContactSection() {
             Send message
           </SubmitButton>
           <p className="text-xs text-mute">Messages are stored securely in the application database. No third-party trackers.</p>
-        </form>
+        </form> */}
       </div>
     </section>
   );
