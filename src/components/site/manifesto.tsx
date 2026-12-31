@@ -13,9 +13,8 @@ const AFTER =
 /** Facts taken from the CV; nothing here is an estimate. */
 const FACTS = [
   { value: "2020", label: "Shipping production frontends since December" },
-  { value: "02", label: "Banks running interfaces I build — UBA & Nova Bank" },
-  { value: "01", label: "International client live — Palms Beauty Store, Canada" },
-  { value: "02", label: "Complete full-stack systems on this site — Ledgerly & CareFlow" },
+  { value: "02", label: "Banks running interfaces I build for UBA & Nova Bank" },
+  { value: "01", label: "International client live, Palms Beauty Store, Canada" },
 ];
 
 function Words({ text }: { text: string }) {

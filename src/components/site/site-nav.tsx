@@ -7,11 +7,10 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { profile } from "@/config/profile";
 
 const LINKS = [
-	{ href: "/#work", label: "Work", n: "01" },
-	{ href: "/#about", label: "About", n: "02" },
-	{ href: "/#expertise", label: "Expertise", n: "03" },
-	{ href: "/notes", label: "Notes", n: "04" },
-	{ href: "/#contact", label: "Contact", n: "05" },
+	{ href: "/work", label: "Work", n: "01" },
+	{ href: "/about", label: "About", n: "02" },
+	{ href: "/expertise", label: "Expertise", n: "03" },
+	{ href: "/contact", label: "Contact", n: "04" },
 ];
 
 export function SiteNav() {

@@ -65,9 +65,9 @@ export const profile: Profile = {
   cvPath: "/kehinde-ojeba-cv.pdf",
   contact: {
     email: "kehindeojeba.r@gmail.com",
-    linkedin: "https://www.linkedin.com/in/kehinde-ojeba",
+    linkedin: "https://www.linkedin.com/in/kehinde-ojeba-3020b621a/",
     /** Public GitHub profile for repositories and selected work. */
-    github: "https://github.com/ebenezerojeba",
+    github: "https://github.com/KehindeOjeba",
     x: null,
   },
   experience: [

@@ -17,28 +17,7 @@ export default async function AppsLauncher() {
         <Link href="/" className="label-mono hover:text-paper">
           ← Portfolio
         </Link>
-        {user ? (
-          <div className="flex items-center gap-4 text-sm">
-            <span className="text-mute">
-              Signed in as <span className="text-paper">{user.name}</span>
-              {user.isDemo ? " (demo)" : ""}
-            </span>
-            <form action={logoutAction}>
-              <button className="underline underline-offset-4 hover:text-ember" type="submit">
-                Sign out
-              </button>
-            </form>
-          </div>
-        ) : (
-          <div className="flex gap-3 text-sm">
-            <Link href="/login?next=/apps" className="underline underline-offset-4">
-              Sign in
-            </Link>
-            <Link href="/signup?next=/apps" className="underline underline-offset-4">
-              Create account
-            </Link>
-          </div>
-        )}
+    
       </div>
 
       <h1 className="display mt-14 text-[clamp(3.5rem,9vw,8rem)]">
